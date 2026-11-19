@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Zabansara.ir CEFR Reviewer</title>
+	<title>Zabansara.ir CEFR Reviewer | Made by Soushiyans Pro</title>
 
 	<link
 		href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css"
@@ -239,6 +239,8 @@
 			margin: 16px 0 0;
 			color: #bed0ef;
 			font-size: 13px;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
 		}
 
 		.status.error {
@@ -527,14 +529,14 @@
 	<main class="container">
 		<header class="page-header">
 			<div>
-				<span class="eyebrow">CEFR WRITING REVIEW</span>
+				<span class="eyebrow">CEFR Reviewer Zabansara.ir</span>
 
 				<h1>
 					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
 						<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
 						<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
 					</svg>
-					ریویر زبانسرا CEFR
+					زبانسرا دات آی آر CEFR ریویر
 				</h1>
 
 				<p class="muted">
@@ -629,6 +631,7 @@
 					<button id="continueGameBtn" class="continue-button" type="button">
 						ادامهٔ بازی
 					</button>
+
 					<button id="showReportBtn" class="report-button" type="button">
 						مشاهدهٔ گزارش
 					</button>
@@ -645,6 +648,10 @@
 					</svg>
 					گزارش ارزیابی
 				</h2>
+
+				<button id="backToGameBtn" class="continue-button" type="button">
+					بازگشت به بازی
+				</button>
 			</div>
 
 			<div class="score">
@@ -660,15 +667,19 @@
 	<footer class="page-footer">
 		<span class="footer-content">
 			<span>ساخته شده با</span>
+
 			<svg class="footer-icon footer-terminal" viewBox="0 0 24 24" aria-hidden="true">
 				<rect x="3" y="4" width="18" height="16" rx="2"></rect>
 				<path d="m7 9 3 3-3 3M13 15h4"></path>
 			</svg>
+
 			<span>و</span>
+
 			<svg class="footer-icon footer-heart" viewBox="0 0 24 24" aria-hidden="true">
 				<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path>
 			</svg>
-			<span>توسط سوشیانس منصوری</span>
+
+			<span>توسط سوشیانس منصوری (سوشیانس پرو) برای <a href="https://zabansara.ir">زبانسرا</a></span>
 		</span>
 	</footer>
 
@@ -676,9 +687,11 @@
 		"use strict";
 
 		const API_URL = "https://text.pollinations.ai/openai";
-		const MODEL = "openai-fast";
-		const MAX_RETRIES = 4;
-		const REQUEST_TIMEOUT_MS = 30000;
+		const MODEL = "openai";
+
+		// The two-minute budget covers requests, response bodies, and retry delays.
+		const MAX_WAIT_MS = 120000;
+		const REQUEST_TIMEOUT_MS = 25000;
 
 		const $ = (id) => document.getElementById(id);
 
@@ -710,6 +723,7 @@
 				];
 
 			const reportLanguage = language === "fa" ? "Persian" : "English";
+
 			const noErrors = language === "fa"
 				? "مورد قطعی پیدا نشد."
 				: "No definite errors found.";
@@ -773,86 +787,166 @@ STUDENT TEXT END`;
 				return Math.min(Math.max(date - Date.now(), 1000), 30000);
 			}
 
-			return Math.min(2000 * (2 ** attempt), 30000);
+			return Math.min(1500 * (2 ** Math.min(attempt, 3)), 12000);
+		}
+
+		async function readErrorMessage(response) {
+			let body = "";
+
+			try {
+				body = await response.text();
+			} catch {
+				// The response body may be unavailable.
+			}
+
+			let detail = body.trim();
+
+			if (detail) {
+				try {
+					const parsed = JSON.parse(detail);
+
+					detail =
+						parsed?.error?.message ||
+						parsed?.error ||
+						parsed?.message ||
+						parsed?.detail ||
+						detail;
+				} catch {
+					// Keep non-JSON error text.
+				}
+			}
+
+			detail = String(detail || "")
+				.replace(/\s+/g, " ")
+				.slice(0, 500);
+
+			if (response.status === 402) {
+				return (
+					"سرویس درخواست را با HTTP 402 رد کرد. " +
+					(detail
+						? `جزئیات سرویس: ${detail}`
+						: "ممکن است محدودیت دسترسی یا اعتبار سرویس باشد؛ تلاش مجدد لزوماً آن را برطرف نمی‌کند.")
+				);
+			}
+
+			if (response.status === 401 || response.status === 403) {
+				return (
+					`سرویس دسترسی را نپذیرفت (HTTP ${response.status}). ` +
+					(detail || "تنظیمات دسترسی را بررسی کن.")
+				);
+			}
+
+			return detail
+				? `سرویس خطای HTTP ${response.status} برگرداند: ${detail}`
+				: `سرویس خطای HTTP ${response.status} برگرداند.`;
+		}
+
+		function permanentError(message) {
+			const error = new Error(message);
+			error.permanent = true;
+			return error;
 		}
 
 		async function fetchWithRetry(url, options) {
-			for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+			const deadline = performance.now() + MAX_WAIT_MS;
+			const retryableStatuses = new Set([402, 429, 500, 502, 503, 504]);
+
+			let attempt = 0;
+			let lastReason = "پاسخ موفقی از سرویس دریافت نشد.";
+
+			while (performance.now() < deadline) {
+				const remainingBeforeRequest = deadline - performance.now();
 				const controller = new AbortController();
 
+				// Abort the current request no later than the total deadline.
 				const timeout = setTimeout(
 					() => controller.abort(),
-					REQUEST_TIMEOUT_MS
+					Math.min(REQUEST_TIMEOUT_MS, remainingBeforeRequest)
 				);
 
-				let response;
+				let wait = backoffMs(attempt);
 
 				try {
-					response = await fetch(url, {
+					const response = await fetch(url, {
 						...options,
 						signal: controller.signal
 					});
-				} catch (error) {
-					if (attempt === MAX_RETRIES) {
-						throw new Error(
-							"ارتباط با سرویس برقرار نشد. اتصال اینترنت یا دسترسی سرویس را بررسی کن."
+
+					if (response.ok) {
+						let data;
+
+						try {
+							data = await response.json();
+						} catch (error) {
+							if (error?.name === "AbortError") {
+								throw error;
+							}
+
+							throw permanentError(
+								"پاسخ سرویس JSON معتبر نداشت؛ دوباره ارزیابی کن."
+							);
+						}
+
+						return data;
+					}
+
+					if (!retryableStatuses.has(response.status)) {
+						throw permanentError(
+							await readErrorMessage(response)
 						);
 					}
 
-					const wait = backoffMs(attempt);
-
-					setStatus(
-						`ارتباط برقرار نشد؛ ${Math.ceil(wait / 1000)} ثانیه دیگر دوباره تلاش می‌کنم.`
+					wait = backoffMs(
+						attempt,
+						response.headers.get("Retry-After")
 					);
 
-					await sleep(wait);
-					continue;
+					if (response.status === 402) {
+						// Keep the error for the final message; do not interrupt Pong.
+						lastReason = await readErrorMessage(response);
+					} else {
+						lastReason = `آخرین پاسخ سرویس: HTTP ${response.status}.`;
+					}
+				} catch (error) {
+					if (error?.permanent) {
+						throw error;
+					}
+
+					if (error?.name === "AbortError") {
+						lastReason = "پاسخ یکی از درخواست‌ها بیش از حد طول کشید.";
+					} else {
+						lastReason = "ارتباط با سرویس در یکی از تلاش‌ها برقرار نشد.";
+					}
 				} finally {
 					clearTimeout(timeout);
 				}
 
-				if (response.ok) {
-					return response;
+				const remaining = deadline - performance.now();
+
+				if (remaining <= 0) {
+					break;
 				}
 
-				if (response.status === 402) {
-					throw new Error(
-						"سرویس خطای HTTP 402 برگرداند؛ این خطا ممکن است به محدودیت یا پرداخت سرویس مربوط باشد."
-					);
-				}
-
-				const retryable =
-					response.status === 429 ||
-					[500, 502, 503, 504].includes(response.status);
-
-				if (!retryable) {
-					throw new Error(`سرویس خطای HTTP ${response.status} برگرداند.`);
-				}
-
-				if (attempt === MAX_RETRIES) {
-					throw new Error(
-						`سرویس پس از چند تلاش همچنان خطای HTTP ${response.status} می‌دهد.`
-					);
-				}
-
-				const wait = backoffMs(
-					attempt,
-					response.headers.get("Retry-After")
-				);
+				wait = Math.min(wait, remaining);
 
 				setStatus(
-					`سرویس موقتاً در دسترس نیست (HTTP ${response.status})؛ ` +
-					`${Math.ceil(wait / 1000)} ثانیه دیگر تلاش می‌کنم.`
+					`هنوز پاسخ موفقی دریافت نشده؛ در پس‌زمینه دوباره تلاش می‌کنم. ` +
+					`حدود ${Math.ceil(remaining / 1000)} ثانیه از فرصت باقی مانده است. ` +
+					`پونگ را ادامه بده.`
 				);
 
 				await sleep(wait);
+				attempt++;
 			}
 
-			throw new Error("درخواست انجام نشد.");
+			throw new Error(
+				`تا پایان فرصت دو دقیقه‌ای پاسخ موفقی دریافت نشد. ${lastReason}`
+			);
 		}
 
 		/*
-		 * This is a local style observation, not an AI detector.
+		 * This is a limited local writing-pattern check,
+		 * not an AI-authorship detector.
 		 */
 		function inspectWritingStyle(text, language) {
 			const words = text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || [];
@@ -937,8 +1031,6 @@ STUDENT TEXT END`;
 
 		function stripCodeFence(value) {
 			let clean = value.trim();
-
-			// Build the fence without placing it inside a regex literal.
 			const fence = String.fromCharCode(96).repeat(3);
 
 			if (clean.startsWith(fence)) {
@@ -1018,7 +1110,7 @@ STUDENT TEXT END`;
 				numericScore > 10
 			) {
 				throw new Error(
-					"پاسخ سرویس قالب گزارش یا نمرهٔ معتبری نداشت؛ دوباره ارزیابی کن."
+					"پاسخ سرویس قالب گزارش یا نمرهٔ معتبر نداشت؛ دوباره ارزیابی کن."
 				);
 			}
 
@@ -1028,10 +1120,6 @@ STUDENT TEXT END`;
 			};
 		}
 
-		/*
-		 * Check that each claimed error includes an exact quote
-		 * present in the original text.
-		 */
 		function verifiedErrorLines(errors, originalText, language) {
 			const lines = errors
 				.split(/\r?\n/)
@@ -1134,9 +1222,9 @@ STUDENT TEXT END`;
 					.filter(Boolean);
 			}
 
-			lines = lines.map((line) =>
-				line.replace(/^\s*[-*•]\s*/, "").trim()
-			).filter(Boolean);
+			lines = lines
+				.map((line) => line.replace(/^\s*[-*•]\s*/, "").trim())
+				.filter(Boolean);
 
 			if (lines.length > 1) {
 				const list = document.createElement("ul");
@@ -1171,11 +1259,6 @@ STUDENT TEXT END`;
 			let displayedScore = result.score;
 			let adjusted = false;
 
-			/*
-			 * Never present a low score without even one sourced error.
-			 * This is a transparent display safeguard, not a re-evaluation
-			 * of the student's writing.
-			 */
 			if (displayedScore < 7 && checkedErrors.lines.length === 0) {
 				displayedScore = 7;
 				adjusted = true;
@@ -1201,7 +1284,7 @@ STUDENT TEXT END`;
 					ai: "برداشت محتاطانه از سبک نوشتار",
 					errors: "ایرادهای دارای نقل‌قول از متن",
 					practice: "تمرین‌های پیشنهادی",
-					verdict: "جمع‌بندی ریویو"
+					verdict: "جمع‌بندی ممتحن"
 				}
 				: {
 					ai: "Cautious writing-style impression",
@@ -1455,7 +1538,6 @@ STUDENT TEXT END`;
 				ctx.textAlign = "center";
 				ctx.textBaseline = "top";
 				ctx.font = "bold 30px monospace";
-
 				ctx.shadowBlur = 12;
 				ctx.shadowColor = "#66e7df";
 				ctx.fillStyle = "#a4fff0";
@@ -1519,10 +1601,7 @@ STUDENT TEXT END`;
 				state.frame = requestAnimationFrame(frame);
 			}
 
-			canvas.addEventListener(
-				"pointermove",
-				movePlayerFromPointer
-			);
+			canvas.addEventListener("pointermove", movePlayerFromPointer);
 
 			canvas.addEventListener("pointerdown", (event) => {
 				canvas.focus();
@@ -1562,7 +1641,6 @@ STUDENT TEXT END`;
 				stop() {
 					state.running = false;
 					state.keys.clear();
-
 					cancelAnimationFrame(state.frame);
 				}
 			};
@@ -1576,19 +1654,31 @@ STUDENT TEXT END`;
 			}
 
 			pong.stop();
+			$("gamePanel").classList.add("hidden");
 			$("resultCard").classList.remove("hidden");
+
 			$("resultCard").scrollIntoView({
 				behavior: "smooth",
 				block: "start"
 			});
-			$("gamePanel").classList.add("hidden");
 		}
 
 		function continuePlaying() {
-			$("gameActions").classList.add("hidden");
-			$("gameTitle").textContent = "ARCADE MODE / بازی ادامه دارد";
+			if (!evaluationReady) {
+				return;
+			}
+
+			$("resultCard").classList.add("hidden");
+			$("gamePanel").classList.remove("hidden");
+			$("gameActions").classList.remove("hidden");
+
 			pong.start();
-			setStatus("گزارش آماده است؛ هر وقت خواستی بازی را متوقف کن و گزارش را ببین.", "success");
+			$("pong").focus();
+
+			setStatus(
+				"گزارش آماده است؛ هر وقت خواستی روی «مشاهدهٔ گزارش» بزن.",
+				"success"
+			);
 		}
 
 		async function evaluate() {
@@ -1615,19 +1705,25 @@ STUDENT TEXT END`;
 
 			button.disabled = true;
 			evaluationReady = false;
+
 			$("gameActions").classList.add("hidden");
-			$("gameTitle").textContent = "ARCADE MODE / پونگ تا آماده‌شدن گزارش";
+			$("gameTitle").textContent =
+				"ARCADE MODE / پونگ تا آماده‌شدن گزارش";
 			$("resultCard").classList.add("hidden");
 
-			setStatus("در حال ارزیابی؛ تا آماده‌شدن گزارش پونگ بازی کن...");
+			setStatus(
+				"در حال ارزیابی؛ اگر سرویس پاسخ موفق ندهد، تا دو دقیقه در پس‌زمینه دوباره تلاش می‌کنم. پونگ بازی کن..."
+			);
+
 			pong.reset();
 			pong.start();
 
 			try {
-				const response = await fetchWithRetry(API_URL, {
+				const data = await fetchWithRetry(API_URL, {
 					method: "POST",
 					headers: {
-						"Content-Type": "application/json"
+						"Content-Type": "application/json",
+						"Accept": "application/json"
 					},
 					body: JSON.stringify({
 						model: MODEL,
@@ -1641,27 +1737,34 @@ STUDENT TEXT END`;
 					})
 				});
 
-				const data = await response.json();
 				const content = parseResponseContent(data);
 				const result = parseReport(content);
 
 				displayReport(result, level, language, text);
 
 				evaluationReady = true;
-				$("gameTitle").textContent = "گزارش آماده است؛ بازی کن یا گزارش را ببین";
+
+				$("gameTitle").textContent =
+					"گزارش آماده است؛ بازی کن یا هر وقت خواستی گزارش را ببین";
+
 				$("gameActions").classList.remove("hidden");
-				$("gamePanel").classList.remove("hidden");
-				setStatus("ارزیابی انجام شد؛ پونگ همچنان فعال است.", "success");
+
+				// Pong keeps running; the report opens only when requested.
+				setStatus(
+					"گزارش آماده است. بازی ادامه دارد؛ برای دیدنش روی «مشاهدهٔ گزارش» بزن.",
+					"success"
+				);
 			} catch (error) {
-				console.error(error);
+				console.error("CEFR evaluation error:", error);
 
 				setStatus(
 					error?.message || "خطایی در پردازش رخ داد.",
 					"error"
 				);
 
-				pong.stop();
-				$("gamePanel").classList.add("hidden");
+				// Even after the retry window ends, the game remains playable.
+				$("gameTitle").textContent =
+					"گزارش آماده نشد؛ می‌توانی بازی را ادامه بدهی";
 			} finally {
 				button.disabled = false;
 			}
@@ -1669,6 +1772,7 @@ STUDENT TEXT END`;
 
 		$("runBtn").addEventListener("click", evaluate);
 		$("continueGameBtn").addEventListener("click", continuePlaying);
+		$("backToGameBtn").addEventListener("click", continuePlaying);
 		$("showReportBtn").addEventListener("click", showReport);
 
 		$("studentText").addEventListener("keydown", (event) => {
