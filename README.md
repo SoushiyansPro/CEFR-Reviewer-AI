@@ -1,6 +1,6 @@
 # CEFR English Writing Reviewer | ممتحن هوشمند نگارش زبان انگلیسی
 
-[![HTML5](https://img.shields.io/badge/HTML5-Pure%20Local-orange?style=flat-square)](https://developer.mozilla.org/)
+[![HTML5](https://img.shields.io/badge/HTML5-Local-orange?style=flat-square)](https://developer.mozilla.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?style=flat-square)](https://developer.mozilla.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
@@ -43,5 +43,5 @@
 ---
 
 <p align="center">
-  ساخته شده با <span style="color: #8da1f5;">[ترمینال]</span> و <span style="color: #f28ca8;">[قلب]</span> توسط سوشیانس منصوری
+  ساخته شده با <span style="color: #8da1f5;">زحمت</span> و <span style="color: #f28ca8;">عشق</span> توسط سوشیانس منصوری (سوشیانس پرو)
 </p>
