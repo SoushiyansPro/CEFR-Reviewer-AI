@@ -965,8 +965,9 @@
 	<script>
 		"use strict";
 
-		const API_URL = "https://text.pollinations.ai/openai";
-		const MODEL = "openai";
+		const BASE_URL = "https://api.saauf.xyz/v1"; // e.g. "https://api.openai.com/v1"
+		const API_KEY = "sk-saauf-jvFg0jF_6L3MRCjkppMGbcBwVc6hqCgVD4PKMFsBHs8"; // e.g. "sk-..."
+		const AI_MODEL = "nemotron-3.5-super-vl"; // e.g. "gpt-4o"
 		const MAX_WAIT_MS = 120000;
 		const REQUEST_TIMEOUT_MS = 25000;
 		const THEME_KEY = "zabansara-cefr-theme";
@@ -1888,14 +1889,20 @@ STUDENT TEXT END`;
 			pong.start();
 
 			try {
-				const data = await fetchWithRetry(API_URL, {
+				const endpoint = `${BASE_URL.replace(/\/+$/, "")}/chat/completions`;
+				const headers = {
+					"Content-Type": "application/json",
+					"Accept": "application/json"
+				};
+				if (API_KEY) {
+					headers["Authorization"] = `Bearer ${API_KEY}`;
+				}
+
+				const data = await fetchWithRetry(endpoint, {
 					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-						"Accept": "application/json"
-					},
+					headers,
 					body: JSON.stringify({
-						model: MODEL,
+						model: AI_MODEL,
 						messages: [{
 							role: "user",
 							content: makePrompt(level, text, language, task, exam)
