@@ -965,9 +965,11 @@
 	<script>
 		"use strict";
 
-		const BASE_URL = "https://gen.pollinations.ai/v1"; // e.g. "https://api.openai.com/v1"
-		const API_KEY = "sk_bA0K8Wmv4Sbtq47xMkbFcA8840s8fjw7"; // e.g. "sk-..."
-		const AI_MODEL = "community/YoannDev90/vercel-nemotron-3.5-lightning:free"; // e.g. "gpt-4o"
+		// Endpoint configuration:
+		// Put your exact URL here (e.g. "https://api.openai.com/v1/chat/completions" or custom proxy)
+		const API_URL = "https://gen.pollinations.ai/v1"; 
+		const API_KEY = "sk_bA0K8Wmv4Sbtq47xMkbFcA8840s8fjw7"; // Optional (leave empty if not required)
+		const AI_MODEL = "community/YoannDev90/vercel-nemotron-3.5-lightning:free"; // Optional (leave empty if endpoint does not need a model parameter)
 		const MAX_WAIT_MS = 120000;
 		const REQUEST_TIMEOUT_MS = 25000;
 		const THEME_KEY = "zabansara-cefr-theme";
@@ -1862,6 +1864,11 @@ STUDENT TEXT END`;
 			const task = resolveTaskMode($("taskMode").value, $("taskPrompt").value);
 			const exam = getExamConfig();
 
+			if (!API_URL) {
+				setStatus("آدرس سرویس (API_URL) تنظیم نشده است.", "error");
+				return;
+			}
+
 			if (!text) {
 				setStatus("اول متن انگلیسی را وارد کن.", "error");
 				$("studentText").focus();
@@ -1889,7 +1896,6 @@ STUDENT TEXT END`;
 			pong.start();
 
 			try {
-				const endpoint = `${BASE_URL.replace(/\/+$/, "")}/chat/completions`;
 				const headers = {
 					"Content-Type": "application/json",
 					"Accept": "application/json"
@@ -1898,17 +1904,21 @@ STUDENT TEXT END`;
 					headers["Authorization"] = `Bearer ${API_KEY}`;
 				}
 
-				const data = await fetchWithRetry(endpoint, {
+				const requestPayload = {
+					messages: [{
+						role: "user",
+						content: makePrompt(level, text, language, task, exam)
+					}],
+					temperature: 0.1
+				};
+				if (AI_MODEL) {
+					requestPayload.model = AI_MODEL;
+				}
+
+				const data = await fetchWithRetry(API_URL, {
 					method: "POST",
 					headers,
-					body: JSON.stringify({
-						model: AI_MODEL,
-						messages: [{
-							role: "user",
-							content: makePrompt(level, text, language, task, exam)
-						}],
-						temperature: 0.1
-					})
+					body: JSON.stringify(requestPayload)
 				});
 
 				const result = parseReport(parseResponseContent(data));
