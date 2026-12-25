@@ -2,1002 +2,1012 @@
 <html lang="fa" dir="rtl">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <title>زبانسرا | CEFR Reviewer</title>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css">
-    <style>
-        :root {
-            --bg: #f4f5f2;
-            --surface: #fff;
-            --surface-2: #f8f9f7;
-            --text: #202a27;
-            --muted: #687570;
-            --line: #dce3dd;
-            --accent: #18604c;
-            --accent-hover: #104b3b;
-            --accent-soft: #e8f3ed;
-            --danger: #a93834;
-            --danger-soft: #fbefed;
-            --focus: #9bc9b1;
-            --radius: 14px;
-            color-scheme: light;
-        }
-
-        :root[data-theme="dark"] {
-            --bg: #121a17;
-            --surface: #1b2621;
-            --surface-2: #223029;
-            --text: #eaf0eb;
-            --muted: #aabbb0;
-            --line: #36473c;
-            --accent: #8bd1a9;
-            --accent-hover: #b3e3c4;
-            --accent-soft: #253d2f;
-            --danger: #f3a6a1;
-            --danger-soft: #3d2929;
-            --focus: #75b58d;
-            color-scheme: dark;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font: 400 15px/1.9 Vazirmatn, Tahoma, sans-serif;
-        }
-
-        button,
-        input,
-        select,
-        textarea {
-            font: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        button:disabled {
-            cursor: wait;
-            opacity: .6;
-        }
-
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible,
-        canvas:focus-visible,
-        a:focus-visible {
-            outline: 3px solid var(--focus);
-            outline-offset: 2px;
-        }
-
-        a {
-            color: var(--accent);
-        }
-
-        .container {
-            width: min(100% - 36px, 900px);
-            margin-inline: auto;
-        }
-
-        .page-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 46px 0 26px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .eyebrow {
-            display: block;
-            color: var(--accent);
-            font: 700 11px/1.6 ui-monospace, monospace;
-            letter-spacing: .12em;
-            direction: ltr;
-            text-align: right;
-        }
-
-        h1 {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: clamp(22px, 4vw, 32px);
-            line-height: 1.45;
-            letter-spacing: -.035em;
-            margin: 8px 0;
-        }
-
-        h2 {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 18px;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        h3 {
-            font-size: 15px;
-            margin: 0 0 8px;
-        }
-
-        p {
-            margin: 0;
-        }
-
-        .muted,
-        .helper {
-            color: var(--muted);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .header-tag,
-        .theme-control {
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            padding: 5px 10px;
-            background: var(--surface);
-        }
-
-        .header-tag {
-            font: 700 12px/27px ui-monospace, monospace;
-            white-space: nowrap;
-        }
-
-        .theme-control {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .theme-control select {
-            border: 0;
-            background: transparent;
-            padding: 0;
-            width: auto;
-        }
-
-        .icon,
-        .footer-icon {
-            width: 20px;
-            height: 20px;
-            flex: none;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.75;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .card {
-            margin-top: 24px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: clamp(18px, 4vw, 32px);
-        }
-
-        .card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            margin-bottom: 24px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        label:not(.theme-control) {
-            display: block;
-            margin: 19px 0 6px;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .field-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            min-width: 0;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--surface-2);
-            color: var(--text);
-            padding: 10px 12px;
-        }
-
-        textarea {
-            min-height: 210px;
-            resize: vertical;
-            direction: ltr;
-            text-align: left;
-            line-height: 1.7;
-        }
-
-        #taskPrompt {
-            direction: ltr;
-            text-align: left;
-        }
-
-        .helper {
-            margin-top: 6px;
-            font-size: 12px;
-        }
-
-        .primary,
-        .report-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: 1px solid var(--accent);
-            border-radius: 9px;
-            color: var(--surface);
-            background: var(--accent);
-            font-weight: 700;
-            padding: 10px 17px;
-        }
-
-        :root[data-theme="dark"] .primary,
-        :root[data-theme="dark"] .report-button {
-            color: #132019;
-        }
-
-        .primary:hover,
-        .report-button:hover {
-            background: var(--accent-hover);
-        }
-
-        #runBtn {
-            margin-top: 22px;
-        }
-
-        .continue-button {
-            border: 1px solid var(--line);
-            background: var(--surface-2);
-            color: var(--text);
-            border-radius: 9px;
-            padding: 9px 14px;
-        }
-
-        .continue-button:hover {
-            border-color: var(--accent);
-        }
-
-        .status {
-            margin-top: 12px;
-            min-height: 1.7em;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .status.error {
-            color: var(--danger);
-        }
-
-        .status.success {
-            color: var(--accent);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .game-panel {
-            margin-top: 22px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .game-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 15px;
-            background: var(--surface-2);
-            border-bottom: 1px solid var(--line);
-            font-size: 12px;
-        }
-
-        .game-top strong {
-            font-size: 12px;
-        }
-
-        .arcade {
-            padding: 12px;
-            background: #101a16;
-        }
-
-        .game-frame {
-            max-width: 720px;
-            margin: auto;
-        }
-
-        #pong {
-            display: block;
-            width: 100%;
-            height: auto;
-            touch-action: none;
-            border: 1px solid #41584b;
-            background: #101a16;
-        }
-
-        .game-help {
-            padding: 8px 14px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .game-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 0 14px 14px;
-        }
-
-        .score {
-            display: flex;
-            gap: 12px;
-            align-items: baseline;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .score strong {
-            font: 700 clamp(26px, 5vw, 42px)/1.3 ui-monospace, monospace;
-            color: var(--accent);
-            direction: ltr;
-        }
-
-        .metric-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-
-        .metric {
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--surface-2);
-            padding: 12px;
-        }
-
-        .metric span {
-            display: block;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .metric strong {
-            display: block;
-            font: 700 22px/1.6 ui-monospace, monospace;
-        }
-
-        .report-block {
-            padding: 18px 0;
-            border-top: 1px solid var(--line);
-        }
-
-        .report-block h3 {
-            font-size: 16px;
-        }
-
-        .report-block ul {
-            margin: 7px 0 0;
-            padding-right: 22px;
-        }
-
-        .report-block li {
-            margin: 5px 0;
-        }
-
-        .correction {
-            margin-top: 10px;
-            padding: 12px 14px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--surface-2);
-            overflow-wrap: anywhere;
-        }
-
-        .correction .original,
-        .correction .fixed {
-            direction: ltr;
-            text-align: left;
-            unicode-bidi: plaintext;
-        }
-
-        .correction .original {
-            color: var(--danger);
-        }
-
-        .correction .fixed {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .notice {
-            color: var(--muted);
-            font-size: 12px;
-            border-top: 1px solid var(--line);
-            padding-top: 12px;
-        }
-
-        .error-card {
-            margin-top: 18px;
-            border: 1px solid var(--danger);
-            border-radius: 10px;
-            background: var(--danger-soft);
-            padding: 16px;
-        }
-
-        .error-card h3 {
-            color: var(--danger);
-        }
-
-        #figure {
-            max-width: 100%;
-            min-height: 160px;
-            margin: 0 auto 8px;
-        }
-
-        .page-footer {
-            width: min(100% - 36px, 900px);
-            margin: 32px auto;
-            border-top: 1px solid var(--line);
-            padding-top: 18px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .footer-icon {
-            width: 15px;
-            height: 15px;
-        }
-
-        .footer-heart {
-            color: var(--danger);
-        }
-
-        @media (max-width: 650px) {
-            .page-header {
-                flex-direction: column;
-                padding-top: 24px;
-            }
-
-            .field-row {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-
-            .metric-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .card-head {
-                align-items: flex-start;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-        }
-    </style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>زبانسرا | CEFR Reviewer</title>
+	<link rel="preconnect" href="https://cdn.jsdelivr.net">
+	<link rel="stylesheet"
+		href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css">
+	<style>
+		:root {
+			--bg: #f4f5f2;
+			--surface: #fff;
+			--surface-2: #f8f9f7;
+			--text: #202a27;
+			--muted: #687570;
+			--line: #dce3dd;
+			--accent: #18604c;
+			--accent-hover: #104b3b;
+			--accent-soft: #e8f3ed;
+			--danger: #a93834;
+			--danger-soft: #fbefed;
+			--focus: #9bc9b1;
+			--radius: 14px;
+			color-scheme: light;
+		}
+
+		:root[data-theme="dark"] {
+			--bg: #121a17;
+			--surface: #1b2621;
+			--surface-2: #223029;
+			--text: #eaf0eb;
+			--muted: #aabbb0;
+			--line: #36473c;
+			--accent: #8bd1a9;
+			--accent-hover: #b3e3c4;
+			--accent-soft: #253d2f;
+			--danger: #f3a6a1;
+			--danger-soft: #3d2929;
+			--focus: #75b58d;
+			color-scheme: dark;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--text);
+			font: 400 15px/1.9 Vazirmatn, Tahoma, sans-serif;
+		}
+
+		button,
+		input,
+		select,
+		textarea {
+			font: inherit;
+		}
+
+		button {
+			cursor: pointer;
+		}
+
+		button:disabled {
+			cursor: wait;
+			opacity: .6;
+		}
+
+		button:focus-visible,
+		input:focus-visible,
+		select:focus-visible,
+		textarea:focus-visible,
+		canvas:focus-visible,
+		a:focus-visible {
+			outline: 3px solid var(--focus);
+			outline-offset: 2px;
+		}
+
+		a {
+			color: var(--accent);
+		}
+
+		.container {
+			width: min(100% - 36px, 900px);
+			margin-inline: auto;
+		}
+
+		.page-header {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 20px;
+			padding: 46px 0 26px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.eyebrow {
+			display: block;
+			color: var(--accent);
+			font: 700 11px/1.6 ui-monospace, monospace;
+			letter-spacing: .12em;
+			direction: ltr;
+			text-align: right;
+		}
+
+		h1 {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-size: clamp(22px, 4vw, 32px);
+			line-height: 1.45;
+			letter-spacing: -.035em;
+			margin: 8px 0;
+		}
+
+		h2 {
+			display: inline-flex;
+			align-items: center;
+			gap: 9px;
+			font-size: 18px;
+			line-height: 1.6;
+			margin: 0;
+		}
+
+		h3 {
+			font-size: 15px;
+			margin: 0 0 8px;
+		}
+
+		p {
+			margin: 0;
+		}
+
+		.muted,
+		.helper {
+			color: var(--muted);
+		}
+
+		.header-actions {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.header-tag,
+		.theme-control {
+			border: 1px solid var(--line);
+			border-radius: 9px;
+			padding: 5px 10px;
+			background: var(--surface);
+		}
+
+		.header-tag {
+			font: 700 12px/27px ui-monospace, monospace;
+			white-space: nowrap;
+		}
+
+		.theme-control {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.theme-control select {
+			border: 0;
+			background: transparent;
+			padding: 0;
+			width: auto;
+		}
+
+		.icon,
+		.footer-icon {
+			width: 20px;
+			height: 20px;
+			flex: none;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.75;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.card {
+			margin-top: 24px;
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			padding: clamp(18px, 4vw, 32px);
+		}
+
+		.card-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+			margin-bottom: 24px;
+			padding-bottom: 18px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		label:not(.theme-control) {
+			display: block;
+			margin: 19px 0 6px;
+			font-size: 13px;
+			font-weight: 700;
+		}
+
+		.field-row {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 16px;
+		}
+
+		input,
+		select,
+		textarea {
+			width: 100%;
+			min-width: 0;
+			border: 1px solid var(--line);
+			border-radius: 9px;
+			background: var(--surface-2);
+			color: var(--text);
+			padding: 10px 12px;
+		}
+
+		textarea {
+			min-height: 210px;
+			resize: vertical;
+			direction: ltr;
+			text-align: left;
+			line-height: 1.7;
+		}
+
+		#taskPrompt {
+			direction: ltr;
+			text-align: left;
+		}
+
+		.helper {
+			margin-top: 6px;
+			font-size: 12px;
+		}
+
+		.primary,
+		.report-button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			border: 1px solid var(--accent);
+			border-radius: 9px;
+			color: var(--surface);
+			background: var(--accent);
+			font-weight: 700;
+			padding: 10px 17px;
+		}
+
+		:root[data-theme="dark"] .primary,
+		:root[data-theme="dark"] .report-button {
+			color: #132019;
+		}
+
+		.primary:hover,
+		.report-button:hover {
+			background: var(--accent-hover);
+		}
+
+		#runBtn {
+			margin-top: 22px;
+		}
+
+		.continue-button {
+			border: 1px solid var(--line);
+			background: var(--surface-2);
+			color: var(--text);
+			border-radius: 9px;
+			padding: 9px 14px;
+		}
+
+		.continue-button:hover {
+			border-color: var(--accent);
+		}
+
+		.status {
+			margin-top: 12px;
+			min-height: 1.7em;
+			font-size: 13px;
+			color: var(--muted);
+		}
+
+		.status.error {
+			color: var(--danger);
+		}
+
+		.status.success {
+			color: var(--accent);
+		}
+
+		.hidden {
+			display: none !important;
+		}
+
+		.game-panel {
+			margin-top: 22px;
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			overflow: hidden;
+		}
+
+		.game-top {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 10px 15px;
+			background: var(--surface-2);
+			border-bottom: 1px solid var(--line);
+			font-size: 12px;
+		}
+
+		.game-top strong {
+			font-size: 12px;
+		}
+
+		.arcade {
+			padding: 12px;
+			background: #101a16;
+		}
+
+		.game-frame {
+			max-width: 720px;
+			margin: auto;
+		}
+
+		#pong {
+			display: block;
+			width: 100%;
+			height: auto;
+			touch-action: none;
+			border: 1px solid #41584b;
+			background: #101a16;
+		}
+
+		.game-help {
+			padding: 8px 14px;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.game-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			padding: 0 14px 14px;
+		}
+
+		.score {
+			display: flex;
+			gap: 12px;
+			align-items: baseline;
+			flex-wrap: wrap;
+			margin-bottom: 20px;
+		}
+
+		.score strong {
+			font: 700 clamp(26px, 5vw, 42px)/1.3 ui-monospace, monospace;
+			color: var(--accent);
+			direction: ltr;
+		}
+
+		.metric-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 10px;
+			margin-bottom: 22px;
+		}
+
+		.metric {
+			border: 1px solid var(--line);
+			border-radius: 9px;
+			background: var(--surface-2);
+			padding: 12px;
+		}
+
+		.metric span {
+			display: block;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.metric strong {
+			display: block;
+			font: 700 22px/1.6 ui-monospace, monospace;
+		}
+
+		.report-block {
+			padding: 18px 0;
+			border-top: 1px solid var(--line);
+		}
+
+		.report-block h3 {
+			font-size: 16px;
+		}
+
+		.report-block ul {
+			margin: 7px 0 0;
+			padding-right: 22px;
+		}
+
+		.report-block li {
+			margin: 5px 0;
+		}
+
+		.correction {
+			margin-top: 10px;
+			padding: 12px 14px;
+			border: 1px solid var(--line);
+			border-radius: 9px;
+			background: var(--surface-2);
+			overflow-wrap: anywhere;
+		}
+
+		.correction .original,
+		.correction .fixed {
+			direction: ltr;
+			text-align: left;
+			unicode-bidi: plaintext;
+		}
+
+		.correction .original {
+			color: var(--danger);
+		}
+
+		.correction .fixed {
+			color: var(--accent);
+			font-weight: 700;
+		}
+
+		.notice {
+			color: var(--muted);
+			font-size: 12px;
+			border-top: 1px solid var(--line);
+			padding-top: 12px;
+		}
+
+		.error-card {
+			margin-top: 18px;
+			border: 1px solid var(--danger);
+			border-radius: 10px;
+			background: var(--danger-soft);
+			padding: 16px;
+		}
+
+		.error-card h3 {
+			color: var(--danger);
+		}
+
+		#figure {
+			max-width: 100%;
+			min-height: 160px;
+			margin: 0 auto 8px;
+		}
+
+		.page-footer {
+			width: min(100% - 36px, 900px);
+			margin: 32px auto;
+			border-top: 1px solid var(--line);
+			padding-top: 18px;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.footer-content {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 5px;
+		}
+
+		.footer-icon {
+			width: 15px;
+			height: 15px;
+		}
+
+		.footer-heart {
+			color: var(--danger);
+		}
+
+		@media (max-width: 650px) {
+			.page-header {
+				flex-direction: column;
+				padding-top: 24px;
+			}
+
+			.field-row {
+				grid-template-columns: 1fr;
+				gap: 0;
+			}
+
+			.metric-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.card-head {
+				align-items: flex-start;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			html {
+				scroll-behavior: auto;
+			}
+		}
+	</style>
 </head>
 
 <body>
-    <main class="container">
-        <header class="page-header">
-            <div class="header-copy">
-                <span class="eyebrow">CEFR Reviewer Zabansara.ir</span>
-                <h1>
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                    </svg>
-                    زبانسرا دات آی آر CEFR ریویر
-                </h1>
-                <p class="muted">ارزیابی متن انگلیسی، نمره‌دهی مهارتی و تمرین آزمون‌های بین‌المللی.</p>
-            </div>
-            <div class="header-actions">
-                <span class="header-tag">A1 — C2</span>
-                <label class="theme-control" for="themeSelect" aria-label="انتخاب پوسته">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path
-                            d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
-                        </path>
-                    </svg>
-                    <select id="themeSelect" aria-label="پوستهٔ برنامه">
-                        <option value="system">سیستم</option>
-                        <option value="light">روشن</option>
-                        <option value="dark">تاریک</option>
-                    </select>
-                </label>
-            </div>
-        </header>
+	<main class="container">
+		<header class="page-header">
+			<div class="header-copy">
+				<span class="eyebrow">CEFR Reviewer Zabansara.ir</span>
+				<h1>
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+						<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+					</svg>
+					زبانسرا دات آی آر CEFR ریویر
+				</h1>
+				<p class="muted">ارزیابی متن انگلیسی، نمره‌دهی مهارتی و تمرین آزمون‌های بین‌المللی.</p>
+			</div>
+			<div class="header-actions">
+				<span class="header-tag">A1 — C2</span>
+				<label class="theme-control" for="themeSelect" aria-label="انتخاب پوسته">
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+						<circle cx="12" cy="12" r="4"></circle>
+						<path
+							d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+						</path>
+					</svg>
+					<select id="themeSelect" aria-label="پوستهٔ برنامه">
+						<option value="system">سیستم</option>
+						<option value="light">روشن</option>
+						<option value="dark">تاریک</option>
+					</select>
+				</label>
+			</div>
+		</header>
 
-        <section class="card" aria-labelledby="inputTitle">
-            <div class="card-head">
-                <h2 id="inputTitle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 8V4H8"></path>
-                        <rect x="4" y="8" width="16" height="12" rx="2"></rect>
-                        <path d="M9 13h.01M15 13h.01M9 17h6"></path>
-                    </svg>متن برای ارزیابی</h2>
-                <span class="muted">نمرهٔ کلی از ۱۰</span>
-            </div>
-            <div class="field-row">
-                <div>
-                    <label for="level">سطح هدف CEFR</label>
-                    <select id="level">
-                        <option value="A1">A1</option>
-                        <option value="A2">A2</option>
-                        <option value="B1" selected>B1</option>
-                        <option value="B2">B2</option>
-                        <option value="C1">C1</option>
-                        <option value="C2">C2</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="reportLanguage">زبان توضیحات گزارش</label>
-                    <select id="reportLanguage">
-                        <option value="en">English — انگلیسی</option>
-                        <option value="fa" selected>فارسی — Persian</option>
-                    </select>
-                </div>
-            </div>
+		<section class="card" aria-labelledby="inputTitle">
+			<div class="card-head">
+				<h2 id="inputTitle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M12 8V4H8"></path>
+						<rect x="4" y="8" width="16" height="12" rx="2"></rect>
+						<path d="M9 13h.01M15 13h.01M9 17h6"></path>
+					</svg>متن برای ارزیابی</h2>
+				<span class="muted">نمرهٔ کلی از ۱۰</span>
+			</div>
+			<div class="field-row">
+				<div>
+					<label for="level">سطح هدف CEFR</label>
+					<select id="level">
+						<option value="A1">A1</option>
+						<option value="A2">A2</option>
+						<option value="B1" selected>B1</option>
+						<option value="B2">B2</option>
+						<option value="C1">C1</option>
+						<option value="C2">C2</option>
+					</select>
+				</div>
+				<div>
+					<label for="reportLanguage">زبان توضیحات گزارش</label>
+					<select id="reportLanguage">
+						<option value="en">English — انگلیسی</option>
+						<option value="fa" selected>فارسی — Persian</option>
+					</select>
+				</div>
+			</div>
 
-            <label for="examMode">حالت ارزیابی / آزمون</label>
-            <select id="examMode">
-                <option value="general" selected>ارزیابی عمومی CEFR</option>
-                <option value="ielts">IELTS Writing — تمرینی</option>
-                <option value="cambridge">Cambridge English — تمرینی</option>
-                <option value="toefl">TOEFL Writing — تمرینی</option>
-            </select>
-            <p class="helper" id="examHelp">ارزیابی عمومی بر پایهٔ مهارت‌های نوشتاری و سطح CEFR انجام می‌شود.</p>
+			<label for="examMode">حالت ارزیابی / آزمون</label>
+			<select id="examMode">
+				<option value="general" selected>ارزیابی عمومی CEFR</option>
+				<option value="ielts">IELTS Writing — تمرینی</option>
+				<option value="cambridge">Cambridge English — تمرینی</option>
+				<option value="toefl">TOEFL Writing — تمرینی</option>
+			</select>
+			<p class="helper" id="examHelp">ارزیابی عمومی بر پایهٔ مهارت‌های نوشتاری و سطح CEFR انجام می‌شود.</p>
 
-            <div id="examTaskWrap" class="hidden">
-                <label for="examTask">نوع سؤال آزمون</label>
-                <select id="examTask"></select>
-                <p class="helper" id="examTaskHelp"></p>
-            </div>
+			<div id="examTaskWrap" class="hidden">
+				<label for="examTask">نوع سؤال آزمون</label>
+				<select id="examTask"></select>
+				<p class="helper" id="examTaskHelp"></p>
+			</div>
 
-            <div class="field-row hidden" id="ieltsTypeWrap">
-                <div><label for="ieltsType">نوع IELTS</label><select id="ieltsType">
-                        <option value="academic">Academic</option>
-                        <option value="general">General Training</option>
-                    </select></div>
-                <div><label for="ieltsTask">تسک IELTS Writing</label><select id="ieltsTask">
-                        <option value="task2">Task 2 — Essay</option>
-                        <option value="task1">Task 1 — Report / Letter</option>
-                    </select></div>
-            </div>
+			<div class="field-row hidden" id="ieltsTypeWrap">
+				<div><label for="ieltsType">نوع IELTS</label><select id="ieltsType">
+						<option value="academic">Academic</option>
+						<option value="general">General Training</option>
+					</select></div>
+				<div><label for="ieltsTask">تسک IELTS Writing</label><select id="ieltsTask">
+						<option value="task2">Task 2 — Essay</option>
+						<option value="task1">Task 1 — Report / Letter</option>
+					</select></div>
+			</div>
 
-            <label for="taskMode">بررسی موضوع / تکلیف</label>
-            <select id="taskMode">
-                <option value="auto" selected>خودکار — اگر موضوع وارد شود بررسی می‌شود</option>
-                <option value="topic">با موضوع — موضوع اجباری است</option>
-                <option value="free">بدون موضوع — فقط کیفیت زبان</option>
-            </select>
-            <label for="taskPrompt">موضوع / صورت سؤال</label>
-            <input id="taskPrompt" type="text" autocomplete="off"
-                placeholder="e.g. Some people believe public transport should be free. Discuss both views.">
-            <p class="helper">برای بررسی تطبیق متن با تکلیف، صورت سؤال را وارد کن.</p>
-            <label for="studentText">متن انگلیسی دانش‌آموز</label>
-            <textarea id="studentText" spellcheck="false"
-                placeholder="Paste or type the English writing here..."></textarea>
-            <p class="helper">میان‌بر ارزیابی: Ctrl + Enter</p>
-            <button id="runBtn" class="primary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m5 3 14 9-14 9V3z"></path>
-                </svg>شروع ارزیابی</button>
-            <p id="status" class="status" role="status" aria-live="polite"></p>
+			<label for="taskMode">بررسی موضوع / تکلیف</label>
+			<select id="taskMode">
+				<option value="auto" selected>خودکار — اگر موضوع وارد شود بررسی می‌شود</option>
+				<option value="topic">با موضوع — موضوع اجباری است</option>
+				<option value="free">بدون موضوع — فقط کیفیت زبان</option>
+			</select>
+			<label for="taskPrompt">موضوع / صورت سؤال</label>
+			<input id="taskPrompt" type="text" autocomplete="off"
+				placeholder="e.g. Some people believe public transport should be free. Discuss both views.">
+			<p class="helper">برای بررسی تطبیق متن با تکلیف، صورت سؤال را وارد کن.</p>
+			<label for="studentText">متن انگلیسی دانش‌آموز</label>
+			<textarea id="studentText" spellcheck="false"
+				placeholder="Paste or type the English writing here..."></textarea>
+			<p class="helper">میان‌بر ارزیابی: Ctrl + Enter</p>
+			<button id="runBtn" class="primary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="m5 3 14 9-14 9V3z"></path>
+				</svg>شروع ارزیابی</button>
+			<p id="status" class="status" role="status" aria-live="polite"></p>
 
-            <div id="errorContainer" class="error-card hidden" role="alert">
-                <div id="figure" style="width: 400px"></div>
-                <h3>گزارش آماده نشد</h3>
-                <p id="errorDesc"></p>
-                <button id="retryBtn" class="continue-button" type="button">تلاش دوباره</button>
-            </div>
+			<div id="errorContainer" class="error-card hidden" role="alert">
+				<div id="figure" style="width: 400px"></div>
+				<h3>گزارش آماده نشد</h3>
+				<p id="errorDesc"></p>
+				<button id="retryBtn" class="continue-button" type="button">تلاش دوباره</button>
+			</div>
 
-            <div id="gamePanel" class="game-panel hidden">
-                <div class="game-top"><strong id="gameTitle">ARCADE MODE / پونگ تا آماده‌شدن گزارش</strong><span
-                        class="muted">YOU × BOT</span></div>
-                <div class="arcade">
-                    <div class="game-frame"><canvas id="pong" width="720" height="360" tabindex="0"
-                            aria-label="بازی پونگ؛ راکت سمت چپ را با موس، لمس یا کلیدهای بالا و پایین حرکت بده"></canvas>
-                    </div>
-                </div>
-                <p class="game-help">کنترل: موس، لمس صفحه یا کلیدهای ↑ ↓ / W S. برای کنترل با کیبورد، یک‌بار روی بازی
-                    کلیک کن.</p>
-                <div id="gameActions" class="game-actions hidden"><button id="continueGameBtn" class="continue-button"
-                        type="button">ادامهٔ بازی</button><button id="showReportBtn" class="report-button"
-                        type="button">مشاهدهٔ گزارش</button></div>
-            </div>
-        </section>
+			<div id="gamePanel" class="game-panel hidden">
+				<div class="game-top"><strong id="gameTitle">ARCADE MODE / پونگ تا آماده‌شدن گزارش</strong><span
+						class="muted">YOU × BOT</span></div>
+				<div class="arcade">
+					<div class="game-frame"><canvas id="pong" width="720" height="360" tabindex="0"
+							aria-label="بازی پونگ؛ راکت سمت چپ را با موس، لمس یا کلیدهای بالا و پایین حرکت بده"></canvas>
+					</div>
+				</div>
+				<p class="game-help">کنترل: موس، لمس صفحه یا کلیدهای ↑ ↓ / W S. برای کنترل با کیبورد، یک‌بار روی بازی
+					کلیک کن.</p>
+				<div id="gameActions" class="game-actions hidden"><button id="continueGameBtn" class="continue-button"
+						type="button">ادامهٔ بازی</button><button id="showReportBtn" class="report-button"
+						type="button">مشاهدهٔ گزارش</button></div>
+			</div>
+		</section>
 
-        <section id="resultCard" class="card hidden" aria-labelledby="resultTitle">
-            <div class="card-head">
-                <h2 id="resultTitle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <path d="M14 2v6h6M8 13h8M8 17h8"></path>
-                    </svg>گزارش ارزیابی</h2>
-                <button id="backToGameBtn" class="continue-button" type="button">بازگشت به بازی</button>
-            </div>
-            <div class="score"><strong id="scoreValue">— / ۱۰</strong><span id="scoreNote" class="muted"></span></div>
-            <div id="metricGrid" class="metric-grid"></div>
-            <div id="report"></div>
-            <p id="detectorNotice" class="notice">این ارزیابی تمرینی است و نمرهٔ رسمی آزمون محسوب نمی‌شود.</p>
-        </section>
-    </main>
+		<section id="resultCard" class="card hidden" aria-labelledby="resultTitle">
+			<div class="card-head">
+				<h2 id="resultTitle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+						<path d="M14 2v6h6M8 13h8M8 17h8"></path>
+					</svg>گزارش ارزیابی</h2>
+				<button id="backToGameBtn" class="continue-button" type="button">بازگشت به بازی</button>
+			</div>
+			<div class="score"><strong id="scoreValue">— / ۱۰</strong><span id="scoreNote" class="muted"></span></div>
+			<div id="metricGrid" class="metric-grid"></div>
+			<div id="report"></div>
+			<p id="detectorNotice" class="notice">این ارزیابی تمرینی است و نمرهٔ رسمی آزمون محسوب نمی‌شود.</p>
+		</section>
+	</main>
 
-    <footer class="page-footer">
-        <span class="footer-content">
-            <span>ساخته شده با</span>
-            <svg class="footer-icon footer-terminal" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="m7 9 3 3-3 3M13 15h4"></path>
-            </svg>
-            <span>و</span>
-            <svg class="footer-icon footer-heart" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
-                </path>
-            </svg>
-            <span>توسط سوشیانس منصوری (سوشیانس پرو) برای <a href="https://zabansara.ir" target="_blank"
-                    rel="noopener noreferrer">زبانسرا</a> | ایمیل: <a
-                    href="mailto:soushiyanspro.cefrzr@gmail.com">soushiyanspro.cefrzr@gmail.com</a> | تلگرام: <a
-                    href="https://t.me/Soushiyans_Pro" target="_blank" rel="noopener noreferrer">@Soushiyans_Pro</a> |
-                واتساپ: Soushiyans_Pro</span>
-        </span>
-    </footer>
+	<footer class="page-footer">
+		<span class="footer-content">
+			<span>ساخته شده با</span>
+			<svg class="footer-icon footer-terminal" viewBox="0 0 24 24" aria-hidden="true">
+				<rect x="3" y="4" width="18" height="16" rx="2"></rect>
+				<path d="m7 9 3 3-3 3M13 15h4"></path>
+			</svg>
+			<span>و</span>
+			<svg class="footer-icon footer-heart" viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+				</path>
+			</svg>
+			<span>توسط سوشیانس منصوری (سوشیانس پرو) برای <a href="https://zabansara.ir" target="_blank"
+					rel="noopener noreferrer">زبانسرا</a> | ایمیل: <a
+					href="mailto:soushiyanspro.cefrzr@gmail.com">soushiyanspro.cefrzr@gmail.com</a> | تلگرام: <a
+					href="https://t.me/Soushiyans_Pro" target="_blank" rel="noopener noreferrer">@Soushiyans_Pro</a> |
+				واتساپ: Soushiyans_Pro</span>
+		</span>
+	</footer>
 
-    <script type="module">
-        import OpenAI from "https://esm.sh/openai";
+	<script>
+		const API = {
+			endpoint: "https://ai.saauf.xyz/v1/chat/completions",
+			key: "sk-saauf-yotRHiZNuUyg0DtDXU2vvzqSZAkkAJUnOJytFpVG8mI",
+			model: "nemotron-3.5-super-vl",
+			timeoutMs: 100000
+		};
 
-        // API configuration lives in code only. No API settings are stored in the UI.
-        const API = {
-            baseUrl: "https://ai.saauf.xyz/v1",
-            key: "sk-saauf-yotRHiZNuUyg0DtDXU2vvzqSZAkkAJUnOJytFpVG8mI",
-            model: "nemotron-3.5-super-vl",
-            timeoutMs: 100000
-        };
+		const $ = (id) => document.getElementById(id);
+		const exams = {
+			general: { help: "ارزیابی عمومی بر پایهٔ مهارت‌های نوشتاری و سطح CEFR انجام می‌شود." },
+			ielts: { help: "ارزیابی تمرینی بر اساس معیارهای IELTS Writing؛ این نمره رسمی نیست." },
+			cambridge: {
+				help: "ارزیابی تمرینی بر اساس Content، Communicative Achievement، Organisation و Language.",
+				tasks: [["essay", "Essay"], ["email", "Email / Letter"], ["review", "Review"], ["article", "Article"], ["report", "Report"]]
+			},
+			toefl: {
+				help: "ارزیابی تمرینی متناسب با نوع سؤال TOEFL Writing؛ نمره رسمی نیست.",
+				tasks: [["integrated", "Integrated Writing"], ["discussion", "Writing for an Academic Discussion"]]
+			}
+		};
 
-        const client = new OpenAI({
-            baseURL: API.baseUrl,
-            apiKey: API.key,
-            dangerouslyAllowBrowser: true
-        });
+		function setStatus(message, kind = "") {
+			$("status").textContent = message;
+			$("status").className = `status ${kind}`;
+		}
 
-        const $ = (id) => document.getElementById(id);
-        const exams = {
-            general: { help: "ارزیابی عمومی بر پایهٔ مهارت‌های نوشتاری و سطح CEFR انجام می‌شود." },
-            ielts: { help: "ارزیابی تمرینی بر اساس معیارهای IELTS Writing؛ این نمره رسمی نیست." },
-            cambridge: {
-                help: "ارزیابی تمرینی بر اساس Content، Communicative Achievement، Organisation و Language.",
-                tasks: [["essay", "Essay"], ["email", "Email / Letter"], ["review", "Review"], ["article", "Article"], ["report", "Report"]]
-            },
-            toefl: {
-                help: "ارزیابی تمرینی متناسب با نوع سؤال TOEFL Writing؛ نمره رسمی نیست.",
-                tasks: [["integrated", "Integrated Writing"], ["discussion", "Writing for an Academic Discussion"]]
-            }
-        };
+		function updateExam() {
+			const mode = $("examMode").value;
+			$("examHelp").textContent = exams[mode].help;
+			$("ieltsTypeWrap").classList.toggle("hidden", mode !== "ielts");
+			$("examTaskWrap").classList.toggle("hidden", !exams[mode].tasks);
+			$("examTask").replaceChildren();
+			for (const [value, label] of exams[mode].tasks || []) {
+				$("examTask").add(new Option(label, value));
+			}
+			$("examTaskHelp").textContent = mode === "cambridge" ? "قالب متن را مطابق نوع سؤال انتخاب کن." : mode === "toefl" ? "برای Integrated Writing بهتر است صورت سؤال و محتوای مرجع را هم وارد کنی." : "";
+		}
 
-        function setStatus(message, kind = "") {
-            $("status").textContent = message;
-            $("status").className = `status ${kind}`;
-        }
+		function applyTheme(value) {
+			const dark = value === "dark" || (value === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+			document.documentElement.dataset.theme = dark ? "dark" : "light";
+		}
+		$("themeSelect").value = localStorage.getItem("zs_theme") || "system";
+		applyTheme($("themeSelect").value);
+		$("themeSelect").addEventListener("change", () => {
+			localStorage.setItem("zs_theme", $("themeSelect").value);
+			applyTheme($("themeSelect").value);
+		});
+		matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+			if ($("themeSelect").value === "system") applyTheme("system");
+		});
+		$("examMode").addEventListener("change", updateExam);
+		updateExam();
 
-        function updateExam() {
-            const mode = $("examMode").value;
-            $("examHelp").textContent = exams[mode].help;
-            $("ieltsTypeWrap").classList.toggle("hidden", mode !== "ielts");
-            $("examTaskWrap").classList.toggle("hidden", !exams[mode].tasks);
-            $("examTask").replaceChildren();
-            for (const [value, label] of exams[mode].tasks || []) {
-                $("examTask").add(new Option(label, value));
-            }
-            $("examTaskHelp").textContent = mode === "cambridge" ? "قالب متن را مطابق نوع سؤال انتخاب کن." : mode === "toefl" ? "برای Integrated Writing بهتر است صورت سؤال و محتوای مرجع را هم وارد کنی." : "";
-        }
+		const pong = (() => {
+			const canvas = $("pong");
+			const ctx = canvas.getContext("2d");
+			const W = canvas.width, H = canvas.height;
+			const paddle = 72;
+			let player = 144, bot = 144, px = W / 2, py = H / 2, vx = -4, vy = 2.6;
+			let leftScore = 0, rightScore = 0, frame = null, up = false, down = false;
 
-        function applyTheme(value) {
-            const dark = value === "dark" || (value === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-            document.documentElement.dataset.theme = dark ? "dark" : "light";
-        }
-        $("themeSelect").value = localStorage.getItem("zs_theme") || "system";
-        applyTheme($("themeSelect").value);
-        $("themeSelect").addEventListener("change", () => {
-            localStorage.setItem("zs_theme", $("themeSelect").value);
-            applyTheme($("themeSelect").value);
-        });
-        matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-            if ($("themeSelect").value === "system") applyTheme("system");
-        });
-        $("examMode").addEventListener("change", updateExam);
-        updateExam();
+			function reset(direction) {
+				px = W / 2;
+				py = H / 2;
+				vx = direction * 4;
+				vy = (Math.random() * 3 + 1.5) * (Math.random() < .5 ? -1 : 1);
+			}
+			function tick() {
+				player = Math.max(0, Math.min(H - paddle, player + (down ? 6 : 0) - (up ? 6 : 0)));
+				bot += Math.max(-3.5, Math.min(3.5, py - (bot + paddle / 2)));
+				bot = Math.max(0, Math.min(H - paddle, bot));
+				px += vx;
+				py += vy;
+				if (py < 6 || py > H - 6) { vy *= -1; py = Math.max(6, Math.min(H - 6, py)); }
+				if (vx < 0 && px <= 30 && px >= 18 && py >= player && py <= player + paddle) {
+					px = 30; vx = Math.min(8, Math.abs(vx) + .18); vy += (py - player - paddle / 2) * .05;
+				}
+				if (vx > 0 && px >= W - 30 && px <= W - 18 && py >= bot && py <= bot + paddle) {
+					px = W - 30; vx = -Math.min(8, Math.abs(vx) + .18); vy += (py - bot - paddle / 2) * .05;
+				}
+				if (px < 0) { rightScore++; reset(1); }
+				if (px > W) { leftScore++; reset(-1); }
+				ctx.fillStyle = "#101a16"; ctx.fillRect(0, 0, W, H);
+				ctx.strokeStyle = "#34483b"; ctx.setLineDash([7, 9]);
+				ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke(); ctx.setLineDash([]);
+				ctx.fillStyle = "#ddebe0"; ctx.fillRect(18, player, 10, paddle); ctx.fillRect(W - 28, bot, 10, paddle);
+				ctx.fillStyle = "#9de0b4"; ctx.fillRect(px - 5, py - 5, 10, 10);
+				ctx.font = "24px monospace"; ctx.fillStyle = "#849a8b";
+				ctx.fillText(leftScore, W / 2 - 55, 32); ctx.fillText(rightScore, W / 2 + 42, 32);
+				frame = requestAnimationFrame(tick);
+			}
+			function point(event) {
+				const rect = canvas.getBoundingClientRect();
+				player = Math.max(0, Math.min(H - paddle, (event.clientY - rect.top) * H / rect.height - paddle / 2));
+			}
+			canvas.addEventListener("pointermove", point);
+			canvas.addEventListener("pointerdown", (event) => { canvas.focus(); point(event); });
+			canvas.addEventListener("keydown", (event) => {
+				if (["ArrowUp", "ArrowDown", "w", "W", "s", "S"].includes(event.key)) event.preventDefault();
+				if (["ArrowUp", "w", "W"].includes(event.key)) up = true;
+				if (["ArrowDown", "s", "S"].includes(event.key)) down = true;
+			});
+			canvas.addEventListener("keyup", (event) => {
+				if (["ArrowUp", "w", "W"].includes(event.key)) up = false;
+				if (["ArrowDown", "s", "S"].includes(event.key)) down = false;
+			});
+			canvas.addEventListener("blur", () => { up = false; down = false; });
+			return {
+				start() { if (frame === null) frame = requestAnimationFrame(tick); },
+				stop() { if (frame !== null) cancelAnimationFrame(frame); frame = null; }
+			};
+		})();
 
-        const pong = (() => {
-            const canvas = $("pong");
-            const ctx = canvas.getContext("2d");
-            const W = canvas.width, H = canvas.height;
-            const paddle = 72;
-            let player = 144, bot = 144, px = W / 2, py = H / 2, vx = -4, vy = 2.6;
-            let leftScore = 0, rightScore = 0, frame = null, up = false, down = false;
+		function parseReport(text) {
+			let clean = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+			try { return JSON.parse(clean); } catch (_) {
+				const start = clean.indexOf("{");
+				const end = clean.lastIndexOf("}");
+				if (start < 0 || end <= start) throw new Error("پاسخ مدل قالب JSON معتبر ندارد. دوباره تلاش کن یا مدل API را تغییر بده.");
+				try { return JSON.parse(clean.slice(start, end + 1)); }
+				catch (_) { throw new Error("پاسخ مدل ناقص یا نامعتبر است. دوباره تلاش کن."); }
+			}
+		}
 
-            function reset(direction) {
-                px = W / 2;
-                py = H / 2;
-                vx = direction * 4;
-                vy = (Math.random() * 3 + 1.5) * (Math.random() < .5 ? -1 : 1);
-            }
-            function tick() {
-                player = Math.max(0, Math.min(H - paddle, player + (down ? 6 : 0) - (up ? 6 : 0)));
-                bot += Math.max(-3.5, Math.min(3.5, py - (bot + paddle / 2)));
-                bot = Math.max(0, Math.min(H - paddle, bot));
-                px += vx;
-                py += vy;
-                if (py < 6 || py > H - 6) { vy *= -1; py = Math.max(6, Math.min(H - 6, py)); }
-                if (vx < 0 && px <= 30 && px >= 18 && py >= player && py <= player + paddle) {
-                    px = 30; vx = Math.min(8, Math.abs(vx) + .18); vy += (py - player - paddle / 2) * .05;
-                }
-                if (vx > 0 && px >= W - 30 && px <= W - 18 && py >= bot && py <= bot + paddle) {
-                    px = W - 30; vx = -Math.min(8, Math.abs(vx) + .18); vy += (py - bot - paddle / 2) * .05;
-                }
-                if (px < 0) { rightScore++; reset(1); }
-                if (px > W) { leftScore++; reset(-1); }
-                ctx.fillStyle = "#101a16"; ctx.fillRect(0, 0, W, H);
-                ctx.strokeStyle = "#34483b"; ctx.setLineDash([7, 9]);
-                ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke(); ctx.setLineDash([]);
-                ctx.fillStyle = "#ddebe0"; ctx.fillRect(18, player, 10, paddle); ctx.fillRect(W - 28, bot, 10, paddle);
-                ctx.fillStyle = "#9de0b4"; ctx.fillRect(px - 5, py - 5, 10, 10);
-                ctx.font = "24px monospace"; ctx.fillStyle = "#849a8b";
-                ctx.fillText(leftScore, W / 2 - 55, 32); ctx.fillText(rightScore, W / 2 + 42, 32);
-                frame = requestAnimationFrame(tick);
-            }
-            function point(event) {
-                const rect = canvas.getBoundingClientRect();
-                player = Math.max(0, Math.min(H - paddle, (event.clientY - rect.top) * H / rect.height - paddle / 2));
-            }
-            canvas.addEventListener("pointermove", point);
-            canvas.addEventListener("pointerdown", (event) => { canvas.focus(); point(event); });
-            canvas.addEventListener("keydown", (event) => {
-                if (["ArrowUp", "ArrowDown", "w", "W", "s", "S"].includes(event.key)) event.preventDefault();
-                if (["ArrowUp", "w", "W"].includes(event.key)) up = true;
-                if (["ArrowDown", "s", "S"].includes(event.key)) down = true;
-            });
-            canvas.addEventListener("keyup", (event) => {
-                if (["ArrowUp", "w", "W"].includes(event.key)) up = false;
-                if (["ArrowDown", "s", "S"].includes(event.key)) down = false;
-            });
-            canvas.addEventListener("blur", () => { up = false; down = false; });
-            return {
-                start() { if (frame === null) frame = requestAnimationFrame(tick); },
-                stop() { if (frame !== null) cancelAnimationFrame(frame); frame = null; }
-            };
-        })();
+		function score(value) {
+			const number = Number(value);
+			return Number.isFinite(number) ? Math.min(10, Math.max(0, number)) : null;
+		}
 
-        function contentText(content) {
-            if (typeof content === "string") return content;
-            if (Array.isArray(content)) return content.map((part) => typeof part === "string" ? part : part?.text || "").join("\n");
-            return "";
-        }
+		function safeText(value) {
+			return typeof value === "string" || typeof value === "number" ? String(value) : "";
+		}
 
-        function parseReport(text) {
-            let clean = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$ /, "");
-            try { return JSON.parse(clean); } catch (_) {
-                const start = clean.indexOf("{");
-                const end = clean.lastIndexOf("}");
-                if (start < 0 || end <= start) throw new Error("پاسخ مدل قالب JSON معتبر ندارد. دوباره تلاش کن یا مدل API را تغییر بده.");
-                try { return JSON.parse(clean.slice(start, end + 1)); }
-                catch (_) { throw new Error("پاسخ مدل ناقص یا نامعتبر است. دوباره تلاش کن."); }
-            }
-        }
+		function section(title) {
+			const block = document.createElement("section");
+			block.className = "report-block";
+			const heading = document.createElement("h3");
+			heading.textContent = title;
+			block.append(heading);
+			$("report").append(block);
+			return block;
+		}
 
-        function score(value) {
-            const number = Number(value);
-            return Number.isFinite(number) ? Math.min(10, Math.max(0, number)) : null;
-        }
+		function bulletSection(title, items) {
+			if (!Array.isArray(items) || !items.length) return;
+			const block = section(title);
+			const list = document.createElement("ul");
+			for (const value of items) {
+				const item = document.createElement("li");
+				item.textContent = safeText(value);
+				list.append(item);
+			}
+			block.append(list);
+		}
 
-        function safeText(value) {
-            return typeof value === "string" || typeof value === "number" ? String(value) : "";
-        }
+		function renderReport(data) {
+			if (!data || typeof data !== "object" || Array.isArray(data) || score(data.overall_score) === null) {
+				throw new Error("گزارش دریافتی فاقد نمرهٔ معتبر است. دوباره تلاش کن.");
+			}
+			$("scoreValue").textContent = `${score(data.overall_score)} / ۱۰`;
+			$("scoreNote").textContent = `سطح تشخیص‌داده‌شده: ${safeText(data.cefr_level) || "نامشخص"} · سطح هدف: ${$("level").value}`;
+			$("metricGrid").replaceChildren();
+			const metrics = data.scores && typeof data.scores === "object" ? data.scores : {};
+			for (const [key, label] of [["grammar", "دستور زبان"], ["vocabulary", "واژگان"], ["coherence", "انسجام"], ["task_response", "پاسخ به تکلیف"]]) {
+				const box = document.createElement("div");
+				box.className = "metric";
+				const name = document.createElement("span"); name.textContent = label;
+				const value = document.createElement("strong");
+				value.textContent = score(metrics[key]) === null ? "—" : `${score(metrics[key])}/10`;
+				box.append(name, value);
+				$("metricGrid").append(box);
+			}
+			$("report").replaceChildren();
+			if (safeText(data.summary)) {
+				const block = section("جمع‌بندی");
+				const p = document.createElement("p"); p.textContent = safeText(data.summary); block.append(p);
+			}
+			bulletSection("نقاط قوت", data.strengths);
+			bulletSection("پیشنهادهای قابل اجرا", data.suggestions);
+			if (Array.isArray(data.corrections) && data.corrections.length) {
+				const block = section("اصلاح‌های مشخص متن");
+				for (const entry of data.corrections) {
+					if (!entry || typeof entry !== "object") continue;
+					const item = document.createElement("div"); item.className = "correction";
+					const before = document.createElement("p"); before.className = "original";
+					before.textContent = `Original: ${safeText(entry.original)}`;
+					const after = document.createElement("p"); after.className = "fixed";
+					after.textContent = `Correction: ${safeText(entry.corrected)}`;
+					const reason = document.createElement("p"); reason.textContent = safeText(entry.explanation);
+					item.append(before, after, reason); block.append(item);
+				}
+			}
+			$("detectorNotice").textContent = "این ارزیابی تمرینی است و نمرهٔ رسمی آزمون محسوب نمی‌شود.";
+		}
 
-        function section(title) {
-            const block = document.createElement("section");
-            block.className = "report-block";
-            const heading = document.createElement("h3");
-            heading.textContent = title;
-            block.append(heading);
-            $("report").append(block);
-            return block;
-        }
+		let patched = false;
+		async function showError(message) {
+			$("errorDesc").textContent = message;
+			$("errorContainer").classList.remove("hidden");
+			if (patched) return;
+			patched = true;
+			try {
+				const { patch } = await import("https://esm.sh/@lucasmarkes/hairline");
+				patch(document.getElementById("figure"));
+			} catch (error) {
+				$("figure").classList.add("hidden");
+				console.warn("Hairline could not load:", error);
+			}
+		}
 
-        function bulletSection(title, items) {
-            if (!Array.isArray(items) || !items.length) return;
-            const block = section(title);
-            const list = document.createElement("ul");
-            for (const value of items) {
-                const item = document.createElement("li");
-                item.textContent = safeText(value);
-                list.append(item);
-            }
-            block.append(list);
-        }
+		function showReport() {
+			pong.stop();
+			$("gamePanel").classList.add("hidden");
+			$("resultCard").classList.remove("hidden");
+			$("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+		$("showReportBtn").addEventListener("click", showReport);
+		$("continueGameBtn").addEventListener("click", () => {
+			$("gameActions").classList.add("hidden");
+			$("gameTitle").textContent = "ARCADE MODE / گزارش آماده است؛ هر وقت خواستی ببینش";
+		});
+		$("backToGameBtn").addEventListener("click", () => {
+			$("resultCard").classList.add("hidden");
+			$("gamePanel").classList.remove("hidden");
+			$("gameActions").classList.remove("hidden");
+			pong.start();
+			$("gamePanel").scrollIntoView({ behavior: "smooth", block: "center" });
+		});
 
-        function renderReport(data) {
-            if (!data || typeof data !== "object" || Array.isArray(data) || score(data.overall_score) === null) {
-                throw new Error("گزارش دریافتی فاقد نمرهٔ معتبر است. دوباره تلاش کن.");
-            }
-            $("scoreValue").textContent = `${score(data.overall_score)} / ۱۰`;
-            $("scoreNote").textContent = `سطح تشخیص‌داده‌شده: ${safeText(data.cefr_level) || "نامشخص"} · سطح هدف: ${$("level").value}`;
-            $("metricGrid").replaceChildren();
-            const metrics = data.scores && typeof data.scores === "object" ? data.scores : {};
-            for (const [key, label] of [["grammar", "دستور زبان"], ["vocabulary", "واژگان"], ["coherence", "انسجام"], ["task_response", "پاسخ به تکلیف"]]) {
-                const box = document.createElement("div");
-                box.className = "metric";
-                const name = document.createElement("span"); name.textContent = label;
-                const value = document.createElement("strong");
-                value.textContent = score(metrics[key]) === null ? "—" : `${score(metrics[key])}/10`;
-                box.append(name, value);
-                $("metricGrid").append(box);
-            }
-            $("report").replaceChildren();
-            if (safeText(data.summary)) {
-                const block = section("جمع‌بندی");
-                const p = document.createElement("p"); p.textContent = safeText(data.summary); block.append(p);
-            }
-            bulletSection("نقاط قوت", data.strengths);
-            bulletSection("پیشنهادهای قابل اجرا", data.suggestions);
-            if (Array.isArray(data.corrections) && data.corrections.length) {
-                const block = section("اصلاح‌های مشخص متن");
-                for (const entry of data.corrections) {
-                    if (!entry || typeof entry !== "object") continue;
-                    const item = document.createElement("div"); item.className = "correction";
-                    const before = document.createElement("p"); before.className = "original";
-                    before.textContent = `Original: ${safeText(entry.original)}`;
-                    const after = document.createElement("p"); after.className = "fixed";
-                    after.textContent = `Correction: ${safeText(entry.corrected)}`;
-                    const reason = document.createElement("p"); reason.textContent = safeText(entry.explanation);
-                    item.append(before, after, reason); block.append(item);
-                }
-            }
-            $("detectorNotice").textContent = "این ارزیابی تمرینی است و نمرهٔ رسمی آزمون محسوب نمی‌شود.";
-        }
+		async function evaluate() {
+			const writing = $("studentText").value.trim();
+			const task = $("taskPrompt").value.trim();
+			if (writing.split(/\s+/).filter(Boolean).length < 5) {
+				setStatus("لطفاً دست‌کم پنج کلمه متن انگلیسی وارد کن.", "error");
+				$("studentText").focus();
+				return;
+			}
+			if ($("taskMode").value === "topic" && !task) {
+				setStatus("در حالت «با موضوع»، واردکردن صورت سؤال ضروری است.", "error");
+				$("taskPrompt").focus();
+				return;
+			}
+			const mode = $("examMode").value;
+			const effectiveTask = $("taskMode").value === "free" ? "" : task;
+			const examDetails = mode === "ielts"
+				? `IELTS ${$("ieltsType").value}, ${$("ieltsTask").value}; Task 1 Academic is a data report, Task 1 General is a letter, Task 2 is an essay.`
+				: mode === "general" ? "General CEFR writing assessment."
+					: `${mode.toUpperCase()} writing task: ${$("examTask").value}.`;
+			const language = $("reportLanguage").value === "fa" ? "Persian" : "English";
+			const systemPrompt = `Do not write anything double languge and do not use any languge except english and persian, No japon or chinieeses. You are a careful English writing examiner. Evaluate the student's writing according to CEFR and the selected practice exam. Do not claim an official test score. Judge the actual writing independently of the target level. Use a 0-10 scale for all scores. Assess grammar, vocabulary, coherence, and task response; if no task prompt is provided, set task_response to null and do not invent one. Make corrections grounded in the student's actual wording; do not fabricate quotations or errors. Give specific, constructive evidence. Write all explanations, summary, strengths and suggestions in ${language}; preserve the original English text and corrected English sentences as English. Return only a JSON object with exactly this shape: {"cefr_level":"B1","overall_score":7,"scores":{"grammar":7,"vocabulary":7,"coherence":7,"task_response":null},"summary":"...","strengths":["..."],"suggestions":["..."],"corrections":[{"original":"exact excerpt from student text","corrected":"corrected English excerpt","explanation":"..."}]}. Scores must be numbers, not strings. If there are no clear errors, return an empty corrections array.`;
+			const userPrompt = `Target CEFR: ${$("level").value}\nExam mode: ${examDetails}\nTask handling: ${$("taskMode").value}\nTask prompt: ${effectiveTask || "None provided"}\nStudent writing:\n${writing}`;
 
-        let patched = false;
-        async function showError(message) {
-            $("errorDesc").textContent = message;
-            $("errorContainer").classList.remove("hidden");
-            if (patched) return;
-            patched = true;
-            try {
-                const { patch } = await import("https://esm.sh/@lucasmarkes/hairline");
-                patch(document.getElementById("figure"));
-            } catch (error) {
-                $("figure").classList.add("hidden");
-                console.warn("Hairline could not load:", error);
-            }
-        }
+			$("runBtn").disabled = true;
+			$("errorContainer").classList.add("hidden");
+			$("resultCard").classList.add("hidden");
+			$("gamePanel").classList.remove("hidden");
+			$("gameActions").classList.add("hidden");
+			$("gameTitle").textContent = "ARCADE MODE / پونگ تا آماده‌شدن گزارش";
+			setStatus("متن در حال ارزیابی است؛ در این فاصله پونگ بازی کن.");
+			pong.start();
 
-        function showReport() {
-            pong.stop();
-            $("gamePanel").classList.add("hidden");
-            $("resultCard").classList.remove("hidden");
-            $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        $("showReportBtn").addEventListener("click", showReport);
-        $("continueGameBtn").addEventListener("click", () => {
-            $("gameActions").classList.add("hidden");
-            $("gameTitle").textContent = "ARCADE MODE / گزارش آماده است؛ هر وقت خواستی ببینش";
-        });
-        $("backToGameBtn").addEventListener("click", () => {
-            $("resultCard").classList.add("hidden");
-            $("gamePanel").classList.remove("hidden");
-            $("gameActions").classList.remove("hidden");
-            pong.start();
-            $("gamePanel").scrollIntoView({ behavior: "smooth", block: "center" });
-        });
+			const controller = new AbortController();
+			const timer = setTimeout(() => controller.abort(), API.timeoutMs);
 
-        async function evaluate() {
-            const writing = $("studentText").value.trim();
-            const task = $("taskPrompt").value.trim();
-            if (writing.split(/\s+/).filter(Boolean).length < 5) {
-                setStatus("لطفاً دست‌کم پنج کلمه متن انگلیسی وارد کن.", "error");
-                $("studentText").focus();
-                return;
-            }
-            if ($("taskMode").value === "topic" && !task) {
-                setStatus("در حالت «با موضوع»، واردکردن صورت سؤال ضروری است.", "error");
-                $("taskPrompt").focus();
-                return;
-            }
-            const mode = $("examMode").value;
-            const effectiveTask = $("taskMode").value === "free" ? "" : task;
-            const examDetails = mode === "ielts"
-                ? `IELTS ${$("ieltsType").value}, ${$("ieltsTask").value}; Task 1 Academic is a data report, Task 1 General is a letter, Task 2 is an essay.`
-                : mode === "general" ? "General CEFR writing assessment."
-                    : `${mode.toUpperCase()} writing task: ${$("examTask").value}.`;
-            const language = $("reportLanguage").value === "fa" ? "Persian" : "English";
-            const systemPrompt = `Do not write anything double languge and do not use any languge except english and persian, No japon or chinieeses. You are a careful English writing examiner. Evaluate the student's writing according to CEFR and the selected practice exam. Do not claim an official test score. Judge the actual writing independently of the target level. Use a 0-10 scale for all scores. Assess grammar, vocabulary, coherence, and task response; if no task prompt is provided, set task_response to null and do not invent one. Make corrections grounded in the student's actual wording; do not fabricate quotations or errors. Give specific, constructive evidence. Write all explanations, summary, strengths and suggestions in ${language}; preserve the original English text and corrected English sentences as English. Return only a JSON object with exactly this shape: {"cefr_level":"B1","overall_score":7,"scores":{"grammar":7,"vocabulary":7,"coherence":7,"task_response":null},"summary":"...","strengths":["..."],"suggestions":["..."],"corrections":[{"original":"exact excerpt from student text","corrected":"corrected English excerpt","explanation":"..."}]}. Scores must be numbers, not strings. If there are no clear errors, return an empty corrections array.`;
-            const userPrompt = `Target CEFR: ${$("level").value}\nExam mode: ${examDetails}\nTask handling: ${$("taskMode").value}\nTask prompt: ${effectiveTask || "None provided"}\nStudent writing:\n${writing}`;
+			try {
+				const response = await fetch(API.endpoint, {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+						"Authorization": `Bearer ${API.key}`
+					},
+					body: JSON.stringify({
+						model: API.model,
+						messages: [
+							{ role: "system", content: systemPrompt },
+							{ role: "user", content: userPrompt }
+						]
+					}),
+					signal: controller.signal
+				});
 
-            $("runBtn").disabled = true;
-            $("errorContainer").classList.add("hidden");
-            $("resultCard").classList.add("hidden");
-            $("gamePanel").classList.remove("hidden");
-            $("gameActions").classList.add("hidden");
-            $("gameTitle").textContent = "ARCADE MODE / پونگ تا آماده‌شدن گزارش";
-            setStatus("متن در حال ارزیابی است؛ در این فاصله پونگ بازی کن.");
-            pong.start();
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), API.timeoutMs);
-            try {
-                const response = await client.chat.completions.create({
-                    model: API.model,
-                    messages: [
-                        { role: "system", content: systemPrompt },
-                        { role: "user", content: userPrompt }
-                    ]
-                }, { signal: controller.signal });
+				if (!response.ok) {
+					const errorData = await response.json().catch(() => null);
+					throw new Error(errorData?.error?.message || `خطای سرور: کد وضعیت ${response.status}`);
+				}
 
-                const text = contentText(response?.choices?.[0]?.message?.content);
-                if (!text) throw new Error("مدل پاسخ متنی ارائه نکرد. مدل یا تنظیمات API را بررسی کن.");
-                renderReport(parseReport(text));
-                $("gameActions").classList.remove("hidden");
-                setStatus("گزارش آماده است. می‌توانی بازی را ادامه بدهی یا گزارش را ببینی.", "success");
-            } catch (error) {
-                pong.stop();
-                $("gamePanel").classList.add("hidden");
-                const message = error.name === "AbortError" ? "زمان انتظار پاسخ به پایان رسید. دوباره تلاش کن." : error instanceof TypeError ? "ارتباط با API برقرار نشد. اتصال اینترنت، نشانی سرویس و تنظیمات CORS را بررسی کن." : error.message;
-                setStatus(message, "error");
-                showError(message);
-            } finally {
-                clearTimeout(timer);
-                $("runBtn").disabled = false;
-            }
-        }
-        $("runBtn").addEventListener("click", evaluate);
-        $("retryBtn").addEventListener("click", evaluate);
-        $("studentText").addEventListener("keydown", (event) => {
-            if (event.ctrlKey && event.key === "Enter") { event.preventDefault(); if (!$("runBtn").disabled) evaluate(); }
-        });
-    </script>
+				const resJson = await response.json();
+				const text = resJson?.choices?.[0]?.message?.content;
+				if (!text) throw new Error("مدل پاسخ متنی ارائه نکرد. مدل یا تنظیمات API را بررسی کن.");
+
+				renderReport(parseReport(text));
+				$("gameActions").classList.remove("hidden");
+				setStatus("گزارش آماده است. می‌توانی بازی را ادامه بدهی یا گزارش را ببینی.", "success");
+			} catch (error) {
+				pong.stop();
+				$("gamePanel").classList.add("hidden");
+				const message = error.name === "AbortError" 
+					? "زمان انتظار پاسخ به پایان رسید. دوباره تلاش کن." 
+					: error instanceof TypeError 
+					? "ارتباط با API برقرار نشد. وضعیت اینترنت یا اتصال مستقیم به سرور saauf را بررسی کن." 
+					: error.message;
+				setStatus(message, "error");
+				showError(message);
+			} finally {
+				clearTimeout(timer);
+				$("runBtn").disabled = false;
+			}
+		}
+
+		$("runBtn").addEventListener("click", evaluate);
+		$("retryBtn").addEventListener("click", evaluate);
+		$("studentText").addEventListener("keydown", (event) => {
+			if (event.ctrlKey && event.key === "Enter") {
+				event.preventDefault();
+				if (!$("runBtn").disabled) evaluate();
+			}
+		});
+	</script>
 </body>
 
 </html>
