@@ -1,7 +1,21 @@
 export default async function handler(req, res) {
 	if (req.method !== "POST") {
+		res.setHeader("Allow", "POST");
+
 		return res.status(405).json({
-			error: "Only POST requests are allowed."
+			error: {
+				message: "Only POST requests are allowed."
+			}
+		});
+	}
+
+	const apiKey = "sk-saauf-yotRHiZNuUyg0DtDXU2vvzqSZAkkAJUnOJytFpVG8mI";
+
+	if (!apiKey) {
+		return res.status(500).json({
+			error: {
+				message: "Server API key is not configured."
+			}
 		});
 	}
 
@@ -10,7 +24,7 @@ export default async function handler(req, res) {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
-				"Authorization": `Bearer sk-saauf-yotRHiZNuUyg0DtDXU2vvzqSZAkkAJUnOJytFpVG8mI`
+				"Authorization": `Bearer ${apiKey}`
 			},
 			body: JSON.stringify(req.body)
 		});
