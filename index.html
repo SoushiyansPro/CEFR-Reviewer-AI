@@ -688,14 +688,22 @@
         </span>
     </footer>
 
-    <script>
+    <script type="module">
+        import OpenAI from "https://esm.sh/openai";
+
         // API configuration lives in code only. No API settings are stored in the UI.
         const API = {
-            baseUrl: "https://gen.pollinations.ai/v1",
-            key: "sk_CdkTLIaxgsMyX0OzEBC7j0DQ2HtSH6zY",
-            model: "community/YoannDev90/vercel-nemotron-3.5-lightning:free",
+            baseUrl: "https://api.tokenrouter.com/v1",
+            key: "sk-8bRpV7q0v3qcKRqt3EZbdbhcumhmiET6qIANOQeutjb6cW2S",
+            model: "deepseek/deepseek-v4.1-flash-1214-free",
             timeoutMs: 100000
         };
+
+        const client = new OpenAI({
+            baseURL: API.baseUrl,
+            apiKey: API.key,
+            dangerouslyAllowBrowser: true
+        });
 
         const $ = (id) => document.getElementById(id);
         const exams = {
@@ -710,16 +718,6 @@
                 tasks: [["integrated", "Integrated Writing"], ["discussion", "Writing for an Academic Discussion"]]
             }
         };
-
-        function endpoint(baseUrl) {
-            const url = new URL(baseUrl);
-            if (!/^https?:$/.test(url.protocol)) throw new Error("آدرس API باید با http یا https آغاز شود.");
-            url.pathname = url.pathname.replace(/\/+$/, "");
-            if (!url.pathname.endsWith("/chat/completions")) {
-                url.pathname += "/chat/completions";
-            }
-            return url.toString();
-        }
 
         function setStatus(message, kind = "") {
             $("status").textContent = message;
@@ -970,26 +968,15 @@
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), API.timeoutMs);
             try {
-                const headers = { "Content-Type": "application/json" };
-                if (API.key) headers.Authorization = `Bearer ${API.key}`;
-                const response = await fetch(endpoint(API.baseUrl), {
-                    method: "POST", headers, signal: controller.signal,
-                    body: JSON.stringify({
-                        model: API.model, messages: [
-                            { role: "system", content: systemPrompt },
-                            { role: "user", content: userPrompt }
-                        ]
-                    })
-                });
-                const raw = await response.text();
-                let body;
-                try { body = JSON.parse(raw); }
-                catch (_) { throw new Error(`پاسخ سرویس JSON معتبر نیست (HTTP ${response.status}).`); }
-                if (!response.ok) {
-                    const apiMessage = safeText(body?.error?.message || body?.message);
-                    throw new Error(`خطای API (${response.status})${apiMessage ? `: ${apiMessage}` : ""}`);
-                }
-                const text = contentText(body?.choices?.[0]?.message?.content);
+                const response = await client.chat.completions.create({
+                    model: API.model,
+                    messages: [
+                        { role: "system", content: systemPrompt },
+                        { role: "user", content: userPrompt }
+                    ]
+                }, { signal: controller.signal });
+
+                const text = contentText(response?.choices?.[0]?.message?.content);
                 if (!text) throw new Error("مدل پاسخ متنی ارائه نکرد. مدل یا تنظیمات API را بررسی کن.");
                 renderReport(parseReport(text));
                 $("gameActions").classList.remove("hidden");
