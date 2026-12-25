@@ -693,9 +693,9 @@
 
         // API configuration lives in code only. No API settings are stored in the UI.
         const API = {
-            baseUrl: "https://api.tokenrouter.com/v1",
-            key: "sk-8bRpV7q0v3qcKRqt3EZbdbhcumhmiET6qIANOQeutjb6cW2S",
-            model: "deepseek/deepseek-v4.1-flash-1214-free",
+            baseUrl: "https://ai.saauf.xyz/v1",
+            key: "sk-saauf-yotRHiZNuUyg0DtDXU2vvzqSZAkkAJUnOJytFpVG8mI",
+            model: "nemotron-3.5-super-vl",
             timeoutMs: 100000
         };
 
@@ -954,7 +954,7 @@
                 : mode === "general" ? "General CEFR writing assessment."
                     : `${mode.toUpperCase()} writing task: ${$("examTask").value}.`;
             const language = $("reportLanguage").value === "fa" ? "Persian" : "English";
-            const systemPrompt = `You are a careful English writing examiner. Evaluate the student's writing according to CEFR and the selected practice exam. Do not claim an official test score. Judge the actual writing independently of the target level. Use a 0-10 scale for all scores. Assess grammar, vocabulary, coherence, and task response; if no task prompt is provided, set task_response to null and do not invent one. Make corrections grounded in the student's actual wording; do not fabricate quotations or errors. Give specific, constructive evidence. Write all explanations, summary, strengths and suggestions in ${language}; preserve the original English text and corrected English sentences as English. Return only a JSON object with exactly this shape: {"cefr_level":"B1","overall_score":7,"scores":{"grammar":7,"vocabulary":7,"coherence":7,"task_response":null},"summary":"...","strengths":["..."],"suggestions":["..."],"corrections":[{"original":"exact excerpt from student text","corrected":"corrected English excerpt","explanation":"..."}]}. Scores must be numbers, not strings. If there are no clear errors, return an empty corrections array.`;
+            const systemPrompt = `Do not write anything double languge and do not use any languge except english and persian, No japon or chinieeses. You are a careful English writing examiner. Evaluate the student's writing according to CEFR and the selected practice exam. Do not claim an official test score. Judge the actual writing independently of the target level. Use a 0-10 scale for all scores. Assess grammar, vocabulary, coherence, and task response; if no task prompt is provided, set task_response to null and do not invent one. Make corrections grounded in the student's actual wording; do not fabricate quotations or errors. Give specific, constructive evidence. Write all explanations, summary, strengths and suggestions in ${language}; preserve the original English text and corrected English sentences as English. Return only a JSON object with exactly this shape: {"cefr_level":"B1","overall_score":7,"scores":{"grammar":7,"vocabulary":7,"coherence":7,"task_response":null},"summary":"...","strengths":["..."],"suggestions":["..."],"corrections":[{"original":"exact excerpt from student text","corrected":"corrected English excerpt","explanation":"..."}]}. Scores must be numbers, not strings. If there are no clear errors, return an empty corrections array.`;
             const userPrompt = `Target CEFR: ${$("level").value}\nExam mode: ${examDetails}\nTask handling: ${$("taskMode").value}\nTask prompt: ${effectiveTask || "None provided"}\nStudent writing:\n${writing}`;
 
             $("runBtn").disabled = true;
