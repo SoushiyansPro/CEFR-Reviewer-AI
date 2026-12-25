@@ -958,8 +958,7 @@
 				const response = await fetch(API.endpoint, {
 					method: "POST",
 					headers: {
-						"Content-Type": "application/json",
-						"Authorization": `Bearer ${API.key}`
+						"Content-Type": "application/json"
 					},
 					body: JSON.stringify({
 						model: API.model,
